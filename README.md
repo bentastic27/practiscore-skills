@@ -15,7 +15,7 @@ Update later with `/plugin marketplace update practiscore-skills`.
 
 ## Skills
 
-- **practiscore-match-calendar**: copies upcoming PractiScore matches into Google Calendar as all-day events with registration links and a configurable reminder (default: popup at 9:00 AM the day before). Needs Claude in Chrome signed in to PractiScore, plus the Google Calendar connector.
+- **match-calendar**: copies upcoming PractiScore matches into Google Calendar as all-day events with registration links and a configurable reminder (default: popup at 9:00 AM the day before). Needs Claude in Chrome signed in to PractiScore, plus the Google Calendar connector.
 
 ## Adding a skill
 

@@ -1,5 +1,5 @@
 ---
-name: practiscore-match-calendar
+name: match-calendar
 description: Use when the user wants PractiScore upcoming matches added to Google Calendar as all-day events with registration links and day-before popup reminders.
 ---
 
