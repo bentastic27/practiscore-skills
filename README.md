@@ -5,7 +5,7 @@ Skills for [PractiScore](https://practiscore.com), packaged as a Claude Code plu
 ## Requirements
 
 - An agent harness that supports Agent Skills ([Claude Code](https://claude.com/claude-code) is the tested one).
-- A browser the agent can drive on practiscore.com. In Claude Code that is the [Claude in Chrome](https://claude.com/chrome) extension. `match-calendar` needs it signed in to your PractiScore account; `match-search` does not.
+- A browser extension that lets the agent drive your own desktop browser on practiscore.com. In Claude Code that is the [Claude in Chrome](https://claude.com/chrome) extension. Built-in, embedded or headless browsers (such as the Claude desktop app's built-in browser) do not work: they get stuck on PractiScore's Cloudflare bot check. `match-calendar` needs the browser signed in to your PractiScore account; `match-search` does not.
 - For `match-calendar`: Google Calendar access the agent can write to. In Claude Code that is the Google Calendar connector.
 - For `match-search`: the page must be able to reach OpenStreetMap's Nominatim geocoder and the OSRM demo router, which receive your starting location.
 
@@ -44,7 +44,7 @@ ln -s ~/src/practiscore-skills/skills/match-search <skills-folder>/match-search
 ## Skills
 
 - **match-calendar**: copies upcoming PractiScore matches into Google Calendar as all-day events with registration links and a configurable reminder (default: popup at 9:00 AM the day before). Needs Claude in Chrome and the Google Calendar connector (see Requirements).
-- **match-search**: finds upcoming matches within a drive time of a place, filtered by match type and by month, date range, weekdays or specific dates. Returns a table of date, day of week, club, match, city/state, type, drive time, registration status (open, closed, or when it opens) and registration link. Asks whether to include Hit Factor matches when you search for USPSA, and the other way round. Drive times come from OSRM road routing. Needs Claude in Chrome; no PractiScore sign-in required. The query logic is in `skills/match-search/search.js`, run inside practiscore.com/search/matches.
+- **match-search**: finds upcoming matches within a drive time of a place, filtered by match type and by month, date range, weekdays or specific dates. Returns a table of date, day of week, club, match, city/state, type, drive time, registration status (open, closed, or when it opens) and registration link. Asks whether to include Hit Factor matches when you search for USPSA, and the other way round. Drive times come from OSRM road routing. Needs a browser extension such as Claude in Chrome; no PractiScore sign-in required. The query logic is in `skills/match-search/search.js`, run inside practiscore.com/search/matches.
 
 ## Adding a skill
 

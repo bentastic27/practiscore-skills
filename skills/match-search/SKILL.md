@@ -1,6 +1,6 @@
 ---
 name: match-search
-description: Use when the user wants to find upcoming PractiScore matches within a given drive time of a place, optionally filtered by match type (USPSA, IDPA, Steel Challenge, etc.) and by month, date range, weekdays or specific dates, returned as a table with registration links.
+description: Use when the user wants to find upcoming PractiScore matches within a given drive time of a place, optionally filtered by match type (USPSA, IDPA, Steel Challenge, etc.) and by month, date range, weekdays or specific dates, returned as a table with registration links. Runs in the user's own browser through a browser extension (Claude in Chrome in Claude Code), never a built-in or headless browser.
 ---
 
 # Find PractiScore matches within a drive
@@ -11,10 +11,20 @@ PractiScore's Find a Match page (https://practiscore.com/search/matches) is back
 
 ## Requirements
 
-- **A browser the agent can drive on practiscore.com**: open a URL, read the page text, run JavaScript in the page (with top-level `await`). The search page sits behind a Cloudflare check that a normal Chrome profile passes by itself; an automation-only browser may be stuck on it. No PractiScore sign-in is needed.
+This skill has the same browser requirement as `match-calendar`. Use whichever tools your harness provides for it.
+
+- **A browser extension that drives the user's own desktop browser** (their real profile), with the ability to open a URL, read the page text, and run JavaScript in the page (with top-level `await`). No PractiScore sign-in is needed.
 - Outbound requests from the page to two free OpenStreetMap services: **Nominatim** (turns the starting place into coordinates) and the **OSRM demo router** (drive times). Both receive the starting coordinates. Tell the user this once, and suggest a city or ZIP rather than a street address if they gave their home address.
 
-In Claude Code that browser is Claude in Chrome (`mcp__claude-in-chrome__*`: tabs_context_mcp, navigate, get_page_text, javascript_tool, computer, tabs_close_mcp). In another harness, substitute the equivalent tools. If there is no such browser, stop and say what is missing.
+### Only the user's own browser
+
+PractiScore's search page sits behind a Cloudflare bot check. The user's real browser profile passes it by itself; other browsers get stuck on it. So:
+
+- **Do not use a built-in, embedded, headless or sandboxed browser**, even if the harness prefers one by default. Do not try one first and do not fall back to one.
+- Do not fetch practiscore.com with a web-fetch tool, curl, or any other HTTP client. They are blocked by the same check.
+- If the harness has no extension-driven browser, or it reports that no browser is connected, stop and tell the user what is missing. Do not switch to another kind of browser.
+
+In Claude Code the extension is Claude in Chrome (`mcp__claude-in-chrome__*`: tabs_context_mcp, navigate, get_page_text, javascript_tool, computer, tabs_close_mcp), and the steps below use those names. Do not use the Claude desktop app's built-in browser (`mcp__Claude_Browser__*`, including `preview_start` and `browser_batch`). If the Claude in Chrome tools are missing or not connected, point the user to https://claude.com/chrome. In another harness, substitute its equivalent extension tools.
 
 ## 1. Get the search parameters
 
@@ -35,7 +45,7 @@ Turning "when" into dates (use today's date; dates are the match's local date):
 
 ## 2. Open the search page
 
-1. Load the browser tools. In Claude Code, one ToolSearch call: tabs_context_mcp, navigate, get_page_text, javascript_tool, computer, tabs_close_mcp.
+1. Load the browser extension's tools. In Claude Code, one ToolSearch call: `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__tabs_close_mcp`. Never the built-in browser's tools (see "Only the user's own browser").
 2. Get a tab (tabs_context_mcp with createIfEmpty true) and navigate to https://practiscore.com/search/matches.
 3. Wait about 5 seconds, then check that the widget loaded: run `!!(window.search && window.search.helper)` with javascript_tool. If it is false and get_page_text shows "Performing security verification", wait and check again twice. If it is still stuck behind a "Verify you are human" checkbox, do not click it: ask the user to complete it in that tab, then continue.
 
