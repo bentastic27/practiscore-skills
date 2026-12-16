@@ -1,0 +1,14 @@
+{
+  "name": "bentastic27",
+  "owner": {
+    "name": "bentastic27"
+  },
+  "plugins": [
+    {
+      "name": "bens-skills",
+      "source": "./",
+      "description": "Personal collection of Claude Code skills"
+    }
+  ],
+  "description": "Ben's personal Claude Code skills"
+}
