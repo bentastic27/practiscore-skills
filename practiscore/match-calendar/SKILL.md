@@ -11,6 +11,16 @@ Use this when the user asks to sync the Upcoming Events on their PractiScore das
 - Claude in Chrome (mcp__claude-in-chrome__*), signed in to PractiScore in the user's Chrome.
 - Google Calendar connector (mcp__Google_Calendar__*).
 
+## Reminder settings (ask first, default to current)
+
+Before creating or updating anything, ask the user about the reminder using AskUserQuestion. Make the first option the current default and label it "(Recommended)", so accepting it, or skipping the question, keeps today's behavior.
+
+- Reminder method: popup (default), email, or no reminder.
+- Reminder timing: 9:00 AM the day before, which is 900 minutes before midnight (default). Alternatives: 9:00 AM two days before (2340 minutes), or a custom time from the user. Convert the user's time to minutes before midnight at the start of the match day.
+- Whether to apply the choice to events that already exist on the calendar or only to newly created ones (default: only new ones).
+
+If the user gives no answer, or says to use defaults, use popup at 900 minutes with useDefaultReminders false. Use the chosen values everywhere the steps below mention reminders.
+
 ## Steps
 
 1. Load tools in one ToolSearch call: the Chrome core set (tabs_context_mcp, navigate, get_page_text, javascript_tool), plus the Google Calendar create_event, update_event, list_events.
