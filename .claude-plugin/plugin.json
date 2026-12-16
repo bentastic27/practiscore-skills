@@ -1,7 +1,7 @@
 {
   "name": "practiscore",
-  "description": "Claude Code skills for PractiScore, the shooting match registration and scoring site",
-  "version": "0.1.0",
+  "description": "Claude Code skills for PractiScore, the shooting match registration and scoring site: find matches within a drive, and sync registered matches to Google Calendar",
+  "version": "0.2.0",
   "author": { "name": "bentastic27" },
   "repository": "https://github.com/bentastic27/practiscore-skills",
   "license": "MIT"

@@ -5,10 +5,11 @@ Skills for [PractiScore](https://practiscore.com), packaged as a Claude Code plu
 ## Requirements
 
 - An agent harness that supports Agent Skills ([Claude Code](https://claude.com/claude-code) is the tested one).
-- A PractiScore account, signed in to practiscore.com in a browser the agent can drive. In Claude Code that is the [Claude in Chrome](https://claude.com/chrome) extension.
-- Google Calendar access the agent can write to. In Claude Code that is the Google Calendar connector.
+- A browser the agent can drive on practiscore.com. In Claude Code that is the [Claude in Chrome](https://claude.com/chrome) extension. `match-calendar` needs it signed in to your PractiScore account; `match-search` does not.
+- For `match-calendar`: Google Calendar access the agent can write to. In Claude Code that is the Google Calendar connector.
+- For `match-search`: the page must be able to reach OpenStreetMap's Nominatim geocoder and the OSRM demo router, which receive your starting location.
 
-The skills are written against Claude Code's tool names. Other harnesses need an equivalent signed-in browser tool and calendar tool, otherwise the skill stops and says what is missing.
+The skills are written against Claude Code's tool names. Other harnesses need equivalent browser (and, for `match-calendar`, calendar) tools, otherwise the skill stops and says what is missing.
 
 ## Install
 
@@ -28,6 +29,7 @@ The `SKILL.md` format is shared, so the same folder can be dropped into other to
 ```bash
 git clone https://github.com/bentastic27/practiscore-skills ~/src/practiscore-skills
 ln -s ~/src/practiscore-skills/skills/match-calendar <skills-folder>/match-calendar
+ln -s ~/src/practiscore-skills/skills/match-search <skills-folder>/match-search
 ```
 
 | Harness | `<skills-folder>` | Docs |
@@ -37,11 +39,12 @@ ln -s ~/src/practiscore-skills/skills/match-calendar <skills-folder>/match-calen
 | Gemini CLI | `.gemini/skills` (workspace); see docs for the user folder | [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
 | Cursor | `~/.agents/skills` (user) or `.cursor/skills`, `.agents/skills` (project) | [Cursor skills](https://cursor.com/docs/skills) |
 
-**ChatGPT:** zip the skill folder (`cd skills && zip -r match-calendar.zip match-calendar`), then in ChatGPT choose Skills, Create, Upload from your computer. See [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Whether ChatGPT can drive a signed-in PractiScore session and write to Google Calendar depends on your plan and connectors, so `match-calendar` may not work there.
+**ChatGPT:** zip the skill folder (`cd skills && zip -r match-calendar.zip match-calendar`), then in ChatGPT choose Skills, Create, Upload from your computer. See [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Whether ChatGPT can drive a signed-in PractiScore session and write to Google Calendar depends on your plan and connectors, so these skills may not work there.
 
 ## Skills
 
 - **match-calendar**: copies upcoming PractiScore matches into Google Calendar as all-day events with registration links and a configurable reminder (default: popup at 9:00 AM the day before). Needs Claude in Chrome and the Google Calendar connector (see Requirements).
+- **match-search**: finds upcoming matches within a drive time of a place, filtered by match type and by month, date range, weekdays or specific dates. Returns a table of date, day of week, club, match, city/state, type, drive time, registration status (open, closed, or when it opens) and registration link. Asks whether to include Hit Factor matches when you search for USPSA, and the other way round. Drive times come from OSRM road routing. Needs Claude in Chrome; no PractiScore sign-in required. The query logic is in `skills/match-search/search.js`, run inside practiscore.com/search/matches.
 
 ## Adding a skill
 
