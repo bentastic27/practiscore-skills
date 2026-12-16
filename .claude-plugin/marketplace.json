@@ -6,7 +6,7 @@
     {
       "name": "practiscore",
       "source": "./",
-      "description": "Claude Code skills for PractiScore, the shooting match registration and scoring site"
+      "description": "Claude Code skills for PractiScore."
     }
   ]
 }
