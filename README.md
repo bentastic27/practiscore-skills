@@ -1,17 +1,17 @@
-# bens-skills
+# practiscore-skills
 
-A personal Claude Code plugin that bundles my skills. Each skill lives in `skills/<skill-name>/SKILL.md`.
+Claude Code skills for [PractiScore](https://practiscore.com), packaged as a plugin named `practiscore`. Each skill lives in `skills/<skill-name>/SKILL.md`.
 
 ## Install
 
 In Claude Code (CLI or the desktop Code tab):
 
 ```
-/plugin marketplace add bentastic27/claude-skills
-/plugin install bens-skills@bentastic27
+/plugin marketplace add bentastic27/practiscore-skills
+/plugin install practiscore@practiscore-skills
 ```
 
-Update later with `/plugin marketplace update bentastic27`.
+Update later with `/plugin marketplace update practiscore-skills`.
 
 ## Skills
 
@@ -19,4 +19,4 @@ Update later with `/plugin marketplace update bentastic27`.
 
 ## Adding a skill
 
-Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter, then commit. It is invoked as `bens-skills:<skill-name>`.
+Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter, then commit. It is invoked as `practiscore:<skill-name>`.

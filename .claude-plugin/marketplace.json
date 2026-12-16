@@ -1,14 +1,12 @@
 {
-  "name": "bentastic27",
-  "owner": {
-    "name": "bentastic27"
-  },
+  "name": "practiscore-skills",
+  "owner": { "name": "bentastic27" },
+  "description": "Claude Code skills for PractiScore",
   "plugins": [
     {
-      "name": "bens-skills",
+      "name": "practiscore",
       "source": "./",
-      "description": "Personal collection of Claude Code skills"
+      "description": "Claude Code skills for PractiScore, the shooting match registration and scoring site"
     }
-  ],
-  "description": "Ben's personal Claude Code skills"
+  ]
 }
