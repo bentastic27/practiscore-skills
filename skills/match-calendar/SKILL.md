@@ -8,12 +8,17 @@ description: Use when the user wants PractiScore upcoming matches added to Googl
 Use this when the user asks to sync the Upcoming Events on their PractiScore dashboard into Google Calendar.
 
 ## Requirements
-- Claude in Chrome (mcp__claude-in-chrome__*), signed in to PractiScore in the user's Chrome.
-- Google Calendar connector (mcp__Google_Calendar__*).
+
+This skill needs two capabilities. Use whichever tools your harness provides for them.
+
+- **A browser that is signed in to PractiScore**, with the ability to open a URL, read the page text, and run JavaScript on the page.
+- **Google Calendar access** that can list, create and update events (all-day events, location, and custom reminders).
+
+In Claude Code these are Claude in Chrome (`mcp__claude-in-chrome__*`: tabs_context_mcp, navigate, get_page_text, javascript_tool) and the Google Calendar connector (`mcp__Google_Calendar__*`: list_events, create_event, update_event). The steps below use those names. In another harness, substitute the equivalent tools. If the harness has no signed-in browser or no calendar tool, stop and tell the user what is missing instead of guessing.
 
 ## Reminder settings (ask first, default to current)
 
-Before creating or updating anything, ask the user about the reminder using AskUserQuestion. Make the first option the current default and label it "(Recommended)", so accepting it, or skipping the question, keeps today's behavior.
+Before creating or updating anything, ask the user about the reminder using AskUserQuestion (or, in a harness without that tool, a plain question in chat). Make the first option the current default and label it "(Recommended)", so accepting it, or skipping the question, keeps today's behavior.
 
 - Reminder method: popup (default), email, or no reminder.
 - Reminder timing: 9:00 AM the day before, which is 900 minutes before midnight (default). Alternatives: 9:00 AM two days before (2340 minutes), or a custom time from the user. Convert the user's time to minutes before midnight at the start of the match day.
@@ -23,7 +28,7 @@ If the user gives no answer, or says to use defaults, use popup at 900 minutes w
 
 ## Steps
 
-1. Load tools in one ToolSearch call: the Chrome core set (tabs_context_mcp, navigate, get_page_text, javascript_tool), plus the Google Calendar create_event, update_event, list_events.
+1. Load the tools you need. In Claude Code, do it in one ToolSearch call: the Chrome core set (tabs_context_mcp, navigate, get_page_text, javascript_tool), plus the Google Calendar create_event, update_event, list_events.
 2. Get a tab with tabs_context_mcp (createIfEmpty true). Navigate to https://practiscore.com/dashboard/home.
 3. Read the Upcoming Events table with get_page_text for the event names and dates. Do not use the visible text for links.
 4. Extract the shooter registration links with javascript_tool. Each row's anchor href has the form https://practiscore.com/<match-slug>/shooter/<hash>. Run something like:
@@ -41,6 +46,7 @@ If the user gives no answer, or says to use defaults, use popup at 900 minutes w
 8. Report back: how many events were created or updated, their dates, and any event that had no shooter link on the dashboard (flag these instead of guessing a URL).
 
 ## Notes
+- Calendar field names in step 6 (allDay, startTime, overrideReminders, useDefaultReminders, notificationLevel) are the Google Calendar connector's. If your calendar tool names them differently, map them one to one and keep the same values.
 - Events are all-day, so the reminder fires at 9:00 AM the day before. A match happening tomorrow with a reminder time already past will not fire.
 - Set notificationLevel to NONE on update_event when only fixing details, so no attendee emails go out. These events normally have no attendees.
 - Do not invent or edit shooter hashes. Use only the hrefs the page provides.
